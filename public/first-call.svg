@@ -11,46 +11,53 @@
 
   <!-- header -->
   <text x="60" y="96" fill="#e7e9ee" font-size="52" font-weight="700">First <tspan fill="#6ea8fe">Call</tspan></text>
-  <text x="62" y="140" fill="#9aa3b2" font-size="24">What a Kafka client sends before your record</text>
+  <text x="62" y="140" fill="#9aa3b2" font-size="24">What a Kafka client sends before, and around, your record</text>
   <circle cx="68" cy="182" r="6" fill="#4ade80"/>
-  <text x="84" y="188" fill="#4ade80" font-size="16" font-weight="600">14 frames</text>
-  <text x="178" y="188" fill="#9aa3b2" font-size="16">· 2 connections · 503 bytes up · 2,106 bytes down</text>
+  <text x="84" y="188" fill="#4ade80" font-size="16" font-weight="600">20 frames</text>
+  <text x="188" y="188" fill="#9aa3b2" font-size="16">· 4 connections · 3 brokers · 904 bytes up · 4,037 bytes down</text>
 
   <!-- client -->
-  <g transform="translate(60,250)">
-    <rect width="200" height="270" rx="14" fill="#171a21" stroke="#2a2f3a"/>
+  <g transform="translate(60,260)">
+    <rect width="200" height="260" rx="14" fill="#171a21" stroke="#2a2f3a"/>
     <text x="100" y="60" fill="#e7e9ee" font-size="24" font-weight="600" text-anchor="middle">Java client</text>
     <text x="100" y="92" fill="#9aa3b2" font-size="15" font-family="monospace" text-anchor="middle">KafkaProducer</text>
     <text x="100" y="116" fill="#9aa3b2" font-size="15" font-family="monospace" text-anchor="middle">4.4.0</text>
+    <text x="100" y="170" fill="#9aa3b2" font-size="14" text-anchor="middle">bootstrap = broker 1</text>
   </g>
 
   <!-- tap -->
-  <g transform="translate(500,250)">
-    <rect width="200" height="270" rx="14" fill="#171a21" stroke="#f5b942"/>
+  <g transform="translate(470,260)">
+    <rect width="200" height="260" rx="14" fill="#171a21" stroke="#f5b942"/>
     <text x="100" y="60" fill="#f5b942" font-size="24" font-weight="600" text-anchor="middle">Wire tap</text>
     <text x="100" y="92" fill="#9aa3b2" font-size="15" font-family="monospace" text-anchor="middle">00 12 00 05</text>
     <text x="100" y="116" fill="#9aa3b2" font-size="15" text-anchor="middle">api_key 18 · v5</text>
+    <text x="100" y="170" fill="#9aa3b2" font-size="14" text-anchor="middle">one port per broker</text>
   </g>
 
-  <!-- broker -->
-  <g transform="translate(940,250)">
-    <rect width="200" height="270" rx="14" fill="#171a21" stroke="#2a2f3a"/>
-    <text x="100" y="60" fill="#e7e9ee" font-size="24" font-weight="600" text-anchor="middle">Broker</text>
-    <text x="100" y="92" fill="#9aa3b2" font-size="15" font-family="monospace" text-anchor="middle">Kafka 4.4.0</text>
-    <text x="100" y="116" fill="#9aa3b2" font-size="15" font-family="monospace" text-anchor="middle">KRaft</text>
+  <!-- brokers -->
+  <g>
+    <rect x="900" y="250" width="240" height="80" rx="14" fill="#171a21" stroke="#2a2f3a"/>
+    <text x="1020" y="285" fill="#e7e9ee" font-size="22" font-weight="600" text-anchor="middle">Broker 1</text>
+    <text x="1020" y="312" fill="#4ade80" font-size="15" font-family="monospace" text-anchor="middle">leads partition 2</text>
+    <rect x="900" y="350" width="240" height="80" rx="14" fill="#171a21" stroke="#2a2f3a"/>
+    <text x="1020" y="385" fill="#e7e9ee" font-size="22" font-weight="600" text-anchor="middle">Broker 2</text>
+    <text x="1020" y="412" fill="#4ade80" font-size="15" font-family="monospace" text-anchor="middle">leads partition 0</text>
+    <rect x="900" y="450" width="240" height="80" rx="14" fill="#171a21" stroke="#2a2f3a"/>
+    <text x="1020" y="485" fill="#e7e9ee" font-size="22" font-weight="600" text-anchor="middle">Broker 3</text>
+    <text x="1020" y="512" fill="#4ade80" font-size="15" font-family="monospace" text-anchor="middle">leads partition 1</text>
   </g>
 
   <!-- arrows -->
-  <g stroke="#6ea8fe" stroke-width="3" fill="none">
-    <line x1="262" y1="330" x2="498" y2="330"/>
-    <line x1="702" y1="330" x2="938" y2="330"/>
-    <line x1="262" y1="430" x2="498" y2="430" stroke="#4ade80"/>
-    <line x1="702" y1="430" x2="938" y2="430" stroke="#4ade80"/>
+  <g stroke-width="3" fill="none">
+    <line x1="262" y1="390" x2="468" y2="390" stroke="#6ea8fe"/>
+    <line x1="672" y1="290" x2="898" y2="290" stroke="#6ea8fe"/>
+    <line x1="672" y1="390" x2="898" y2="390" stroke="#4ade80"/>
+    <line x1="672" y1="490" x2="898" y2="490" stroke="#4ade80"/>
   </g>
-  <text x="380" y="318" fill="#6ea8fe" font-size="16" font-family="monospace" text-anchor="middle">ApiVersions</text>
-  <text x="820" y="318" fill="#6ea8fe" font-size="16" font-family="monospace" text-anchor="middle">880 bytes back</text>
-  <text x="380" y="418" fill="#4ade80" font-size="16" font-family="monospace" text-anchor="middle">Metadata</text>
-  <text x="820" y="418" fill="#4ade80" font-size="16" font-family="monospace" text-anchor="middle">Produce v13</text>
+  <text x="365" y="378" fill="#6ea8fe" font-size="16" font-family="monospace" text-anchor="middle">ApiVersions</text>
+  <text x="785" y="278" fill="#6ea8fe" font-size="15" font-family="monospace" text-anchor="middle">bootstrap · Metadata</text>
+  <text x="785" y="378" fill="#4ade80" font-size="15" font-family="monospace" text-anchor="middle">Produce p0</text>
+  <text x="785" y="478" fill="#4ade80" font-size="15" font-family="monospace" text-anchor="middle">Produce p1</text>
 
-  <text x="60" y="580" fill="#9aa3b2" font-size="18">connection 1: bootstrap  ·  connection 2: the address Metadata advertised</text>
+  <text x="60" y="580" fill="#9aa3b2" font-size="18">every new connection starts with its own ApiVersions · Produce goes to the partition leader</text>
 </svg>
