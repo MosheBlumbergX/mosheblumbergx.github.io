@@ -4,6 +4,7 @@ description: 'A Java wire tap that decodes every frame between a real KafkaProdu
 pubDate: 2026-12-16
 tags: ['Kafka', 'Java', 'Kafka Protocol', 'Docker', 'KRaft']
 status: 'completed'
+repo: 'https://github.com/MosheBlumbergX/firstCall'
 image: '/first-call.svg'
 ---
 
